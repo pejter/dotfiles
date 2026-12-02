@@ -1,7 +1,8 @@
 require "open3"
 
 def command_available?(command)
-  ENV.fetch("PATH", "").split(File::PATH_SEPARATOR).any? do |directory|
+  # brew replaces PATH before evaluating the Brewfile; HOMEBREW_PATH keeps the original one
+  ENV.fetch("HOMEBREW_PATH", ENV.fetch("PATH", "")).split(File::PATH_SEPARATOR).any? do |directory|
     executable = File.join(directory, command)
     File.file?(executable) && File.executable?(executable)
   end
@@ -29,7 +30,7 @@ brew "difftastic" unless command_available?("difft")
 brew "git-delta" unless command_available?("delta")
 
 if command_available?("gh")
-  extensions, status = Open3.capture2e("gh", "extension", "list")
+  extensions, status = Open3.capture2e({ "PATH" => ENV.fetch("HOMEBREW_PATH", ENV.fetch("PATH", "")) }, "gh", "extension", "list")
   abort "Could not list GitHub CLI extensions: #{extensions.strip}" unless status.success?
 
   unless extensions.lines.any? { |line| line.split.include?("github/gh-stack") }
@@ -49,7 +50,9 @@ brew "jq" unless command_available?("jq")
 brew "pug" unless command_available?("pug")
 brew "ripgrep" unless command_available?("rg")
 brew "somo" unless command_available?("somo")
+brew "television" unless command_available?("tv")
 brew "yazi" unless command_available?("yazi")
+brew "neurosnap/tap/zmx" unless command_available?("zmx")
 
 # Kubernetes
 brew "kubernetes-cli" unless command_available?("kubectl")

@@ -1,0 +1,30 @@
+[metadata]
+name = "zmx"
+requirements = ["zmx"]
+
+[source]
+command = "zmx ls --short 2>/dev/null | grep . || echo main"
+
+[preview]
+command = "zmx hi {}"
+
+[keybindings]
+enter = "actions:a"
+ctrl-d = "actions:k"
+ctrl-n = "actions:n"
+
+[actions.n]
+description = "New session"
+mode = "execute"
+# tv 0.15 has no placeholder for the typed query, so prompt after tv exits.
+command = "printf 'New session name: '; read -r n && [ -n \"$n\" ] && exec zmx a \"$n\""
+
+[actions.a]
+description = "Attach to session"
+mode = "execute"
+command = "zmx a {}"
+
+[actions.k]
+description = "Kill a session"
+mode = "execute"
+command = "zmx k {}"

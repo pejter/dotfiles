@@ -22,6 +22,7 @@ alacritty = { source = "alacritty", target = ".config/alacritty" }
 starship = { source = "starship/starship.toml", target = ".config/starship.toml" }
 zsh = { source = "zsh/zshrc", target = ".zshrc" }
 zsh-env = { source = "zsh/zshenv", target = ".zshenv" }
+television-zmx = { source = "television/cable/zmx.toml", target = ".config/television/cable/zmx.toml" }
 
 # Editors
 nano = { source = "nano", target = ".config/nano" }
