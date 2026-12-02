@@ -16,6 +16,8 @@ brew "antidote"
 brew "zsh" unless command_available?("zsh")
 brew "starship" unless command_available?("starship")
 brew "neovim" unless command_available?("nvim")
+brew "tree-sitter-cli" unless command_available?("tree-sitter")
+brew "luarocks" unless command_available?("luarocks")
 brew "eza" unless command_available?("eza")
 brew "fzf" unless command_available?("fzf")
 
