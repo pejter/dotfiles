@@ -54,3 +54,6 @@
 	lg = log --all --abbrev-commit --date=relative --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset'
 	s = status -s
 	ds = diff --staged
+
+[include]
+	path = ~/.gitconfig.local
