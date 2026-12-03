@@ -28,6 +28,7 @@ brew "gh" unless command_available?("gh")
 brew "worktrunk" unless command_available?("wt")
 brew "difftastic" unless command_available?("difft")
 brew "git-delta" unless command_available?("delta")
+brew "lazygit" unless command_available?("lazygit")
 
 if command_available?("gh")
   extensions, status = Open3.capture2e({ "PATH" => ENV.fetch("HOMEBREW_PATH", ENV.fetch("PATH", "")) }, "gh", "extension", "list")

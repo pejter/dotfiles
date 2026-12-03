@@ -123,6 +123,7 @@ alias gst='git status'
 alias gsta='git stash push'
 alias gstp='git stash pop'
 alias gb='git branch'
+alias lg='lazygit'
 
 # General aliases
 alias l="eza -lah"
