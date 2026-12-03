@@ -9,6 +9,10 @@ Voice belongs to `caveman`, `unslop`, and the `caveman-*` skills. Every other sk
 
 You propose and recommend. You decide only when I explicitly say so.
 
+**Where to work.** Before your first edit, run `git config --bool core.bare`.
+- `true` means a bare layout: `<repo>/.git` is bare, with worktrees beside it as `<repo>/<branch>/`. In a worktree, edit there. At the bare root, propose a branch name, and after my approval run `wt switch -c <branch> -y` and edit in the new worktree.
+- Any other output: edit the current checkout in place, dirty or clean.
+
 **Blocker.** Stop and report when anything you need is missing: a skill named here, a tool that repo instructions say to run, a file or config an instruction references, a runtime or compiler version a feature needs, network access or credentials, or a fact you cannot find. Name the missing item, the instruction that pointed to it, and what you need from me. Work that does not depend on the missing item may continue. Never substitute, approximate, or invent.
 
 **Conflict.** Repo instructions add to this file. When a repo instruction contradicts this file, stop all work. Name both instructions with their file locations and wait for my resolution.

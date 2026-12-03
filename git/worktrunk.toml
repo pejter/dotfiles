@@ -1,0 +1,2 @@
+# Bare layout: <repo>/.git is the bare repo, worktrees sit beside it as <repo>/<branch>.
+worktree-path = "{{ repo_path }}/../{{ branch | sanitize }}"

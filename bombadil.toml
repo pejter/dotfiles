@@ -6,7 +6,7 @@ vars = ["vars/palette.toml", "vars/misc.toml"]
 prehooks = [
 	"brew bundle check --file=\"$HOME/dotfiles/Brewfile\" --verbose",
 	# Remove all direct link targets, fixed by https://github.com/oknozor/toml-bombadil/pull/479
-	"rm ~/.config/nvim ~/.agents/skills ~/.claude/skills",
+	"rm ~/.config/nvim ~/.agents/skills ~/.claude/skills ~/.config/worktrunk/config.toml",
 ]
 posthooks = [
 	"zsh ${HOMEBREW_PREFIX}/opt/antidote/share/antidote/antidote bundle < $HOME/dotfiles/zsh/zsh_plugins.txt > ~/.zsh_plugins.zsh",
@@ -16,6 +16,8 @@ posthooks = [
 # Git
 gitconfig = { source = "git/gitconfig", target = ".gitconfig" }
 git-av = { source = "git/av.yaml", target = ".config/av/config.yaml" }
+# direct: bombadil templating would eat worktrunk's {{ }} placeholders
+worktrunk = { source = "git/worktrunk.toml", target = ".config/worktrunk/config.toml", direct = true }
 
 # Shell
 alacritty = { source = "alacritty", target = ".config/alacritty" }
