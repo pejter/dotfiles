@@ -43,6 +43,10 @@
 	colorMoved = default
 	external = difft
 
+[worktree]
+	# Relative links keep worktrees valid when the tree is mounted at another path, e.g. /home on Linux vs /Users on macOS.
+	useRelativePaths = true
+
 [git-up "fetch"]
 	all = true
 	prune = true
